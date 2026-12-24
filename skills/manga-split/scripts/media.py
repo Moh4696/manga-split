@@ -1,9 +1,13 @@
 """ffmpeg plumbing: find the tools, describe a clip, stream small raw frames into Python."""
 import json
 import os
+import re
 import shutil
 import subprocess
 from fractions import Fraction
+
+
+OLDEST = 6              # older versions are known to hang while building the film
 
 
 class MediaError(RuntimeError):
@@ -15,6 +19,20 @@ def tool(name):
     if not path:
         raise MediaError(f"{name} is not on your PATH. Install ffmpeg (it includes ffprobe) and try again.")
     return path
+
+
+def version():
+    """ffmpeg's major version, or None for a build that does not say (nightlies)."""
+    text = subprocess.run([tool("ffmpeg"), "-version"], stdout=subprocess.PIPE).stdout.decode("utf8", "replace")
+    found = re.match(r"ffmpeg version n?(\d+)\.", text)
+    return int(found.group(1)) if found else None
+
+
+def check_version():
+    tool("ffprobe")
+    have = version()
+    if have and have < OLDEST:
+        raise MediaError(f"this needs ffmpeg {OLDEST} or newer, and yours is version {have}. Get a current one from ffmpeg.org.")
 
 
 def ffmpeg(*args):

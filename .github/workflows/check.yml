@@ -31,12 +31,12 @@ jobs:
   films:
     # builds real films from clips whose cuts are known, on old and new Python and ffmpeg
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-22.04, python: "3.9" }     # ffmpeg 4.4
-          - { os: ubuntu-24.04, python: "3.11" }    # ffmpeg 6.1
+          - { os: ubuntu-24.04, python: "3.9" }     # ffmpeg 6.1, the oldest we support
           - { os: ubuntu-latest, python: "3.13" }
     steps:
       - uses: actions/checkout@v4

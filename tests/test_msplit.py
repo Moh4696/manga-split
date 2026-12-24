@@ -183,10 +183,7 @@ def test_rotated():
     """Phone clips store a rotation; the picture must be measured after it is applied."""
     path, _ = clip("flat", THREE)
     turned = os.path.join(TMP, "turned.mp4")
-    try:
-        media.ffmpeg("-display_rotation", 90, "-i", path, "-c", "copy", turned)
-    except media.MediaError:                                         # ffmpeg before 6
-        media.ffmpeg("-i", path, "-c", "copy", "-metadata:s:v:0", "rotate=90", turned)
+    media.ffmpeg("-display_rotation", 90, "-i", path, "-c", "copy", turned)
     cli("new", turned, "--out", TMP + "/turned")
     assert project(TMP + "/turned")["clip_size"] == [360, 640]
 
@@ -237,6 +234,17 @@ def test_mistakes():
     assert "overwrite" in cli("build", folder, "--out", path, ok=False)
     assert "redrew" in cli("frame", folder, "--page", 1, "--panel", 2, "--at", 1.5, "--focus", "0.3,0.5", "--zoom", 1.6, "--lines", "on")
     assert "panels 1 to 3" in cli("frame", folder, "--page", 1, "--panel", 7, ok=False)
+
+
+def test_old_ffmpeg():
+    """An ffmpeg that is too old is refused in one sentence, before any work starts."""
+    path = os.path.join(TMP, "old-ffmpeg")
+    with open(path, "w") as f:
+        f.write("#!/bin/sh\necho 'ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021'\n")
+    os.chmod(path, 0o755)
+    done = subprocess.run([sys.executable, os.path.join(SCRIPTS, "msplit.py"), "new", "any.mp4"], env=dict(os.environ, FFMPEG=path),
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    assert done.returncode == 1 and b"needs ffmpeg 6 or newer, and yours is version 4" in done.stdout, done.stdout
 
 
 def test_geometry():

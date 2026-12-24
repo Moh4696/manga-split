@@ -9,7 +9,7 @@
   msplit.py frame PROJECT --page 2 --panel 1 --at 3.4     change what a panel shows
   msplit.py build PROJECT             put clip and pages together, then check every page change
 
-Needs Python 3.9+ and ffmpeg. Nothing else.
+Needs Python 3.9+ and ffmpeg 6+. Nothing else.
 """
 import argparse
 import json
@@ -521,9 +521,8 @@ def cmd_build(a):
 
 def graph_file(path):
     """ffmpeg 7 replaced -filter_complex_script with -/filter_complex, and 8 removed the old name."""
-    text = subprocess.run([media.tool("ffmpeg"), "-version"], stdout=subprocess.PIPE).stdout.decode("utf8", "replace")
-    found = re.match(r"ffmpeg version n?(\d+)\.", text)
-    return ["-filter_complex_script" if found and int(found.group(1)) < 7 else "-/filter_complex", path]
+    have = media.version()
+    return ["-filter_complex_script" if have and have < 7 else "-/filter_complex", path]
 
 
 def verify(out, project, track):
@@ -636,6 +635,7 @@ def main():
 
     a = top.parse_args()
     try:
+        media.check_version()
         a.run(a)
     except (media.MediaError, ValueError) as e:
         raise SystemExit(str(e))

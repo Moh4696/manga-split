@@ -7,7 +7,7 @@ description: Turns a video into a split-screen film with the clip on one side an
 
 A film that plays the clip and shows the page it could have been adapted from. It works when the page and the clip clearly tell the same moment, so most of your attention goes into which frames sit in the panels.
 
-Everything runs through `scripts/msplit.py` (Python 3.9+ and ffmpeg, no packages). Paths below are relative to this skill's folder.
+Everything runs through `scripts/msplit.py` (Python 3.9+ and ffmpeg 6+, no packages). Paths below are relative to this skill's folder.
 
 ## Before you start
 

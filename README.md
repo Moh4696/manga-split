@@ -63,7 +63,7 @@ It clones the repo to `~/.manga-split` and links the skill into every agent it f
 
 </details>
 
-You also need Python 3.9 or newer and [ffmpeg](https://ffmpeg.org/download.html). There are no Python packages to install.
+You also need Python 3.9 or newer and [ffmpeg](https://ffmpeg.org/download.html) 6 or newer. There are no Python packages to install.
 
 ## Use it
 
