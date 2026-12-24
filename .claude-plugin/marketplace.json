@@ -1,0 +1,34 @@
+{
+  "name": "manga-split",
+  "description": "An agent skill that turns any video into a split-screen film: the clip on one side, and beside it the manga page it could have come from, with a new page on every cut. Draws the pages for free with a built-in ink engine (manga, storyboard, comic), or hands layouts and prompts to the image model you like.",
+  "owner": {
+    "name": "exploraX",
+    "url": "https://x.com/exploraX_"
+  },
+  "plugins": [
+    {
+      "name": "manga-split",
+      "description": "An agent skill that turns any video into a split-screen film: the clip on one side, and beside it the manga page it could have come from, with a new page on every cut. Draws the pages for free with a built-in ink engine (manga, storyboard, comic), or hands layouts and prompts to the image model you like.",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "exploraX",
+        "url": "https://x.com/exploraX_"
+      },
+      "homepage": "https://github.com/Moh4696/manga-split",
+      "repository": "https://github.com/Moh4696/manga-split",
+      "license": "MIT",
+      "keywords": [
+        "skills",
+        "video",
+        "manga",
+        "anime",
+        "comic",
+        "storyboard",
+        "ffmpeg",
+        "split-screen",
+        "social-video"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "manga-split",
+  "interface": {
+    "displayName": "manga-split"
+  },
+  "plugins": [
+    {
+      "name": "manga-split",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Moh4696/manga-split.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}
