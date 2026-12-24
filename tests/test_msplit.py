@@ -183,7 +183,10 @@ def test_rotated():
     """Phone clips store a rotation; the picture must be measured after it is applied."""
     path, _ = clip("flat", THREE)
     turned = os.path.join(TMP, "turned.mp4")
-    media.ffmpeg("-display_rotation", 90, "-i", path, "-c", "copy", turned)
+    try:
+        media.ffmpeg("-display_rotation", 90, "-i", path, "-c", "copy", turned)
+    except media.MediaError:                                         # ffmpeg before 6
+        media.ffmpeg("-i", path, "-c", "copy", "-metadata:s:v:0", "rotate=90", turned)
     cli("new", turned, "--out", TMP + "/turned")
     assert project(TMP + "/turned")["clip_size"] == [360, 640]
 

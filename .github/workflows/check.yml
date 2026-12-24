@@ -29,11 +29,15 @@ jobs:
           test ! -e "$HOME/.claude/skills/manga-split"
 
   films:
-    # builds real films from clips whose cuts are known, on the oldest and newest Python we support
-    runs-on: ubuntu-latest
+    # builds real films from clips whose cuts are known, on old and new Python and ffmpeg
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        python: ["3.9", "3.13"]
+        include:
+          - { os: ubuntu-22.04, python: "3.9" }     # ffmpeg 4.4
+          - { os: ubuntu-24.04, python: "3.11" }    # ffmpeg 6.1
+          - { os: ubuntu-latest, python: "3.13" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
